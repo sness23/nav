@@ -1,0 +1,17 @@
+{
+  "name": "nav",
+  "version": "1.0.0",
+  "description": "Babylon.js navigation project",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^7.33.3"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
+  }
+}
