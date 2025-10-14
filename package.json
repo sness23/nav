@@ -4,14 +4,23 @@
   "description": "Babylon.js navigation project",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "node server/index.js",
+    "client": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@babylonjs/core": "^7.33.3"
+    "@babylonjs/core": "^7.33.3",
+    "@babylonjs/materials": "^7.33.3",
+    "better-sqlite3": "^11.5.0",
+    "chokidar": "^4.0.1",
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "mime-types": "^2.1.35"
   },
   "devDependencies": {
-    "vite": "^5.4.11"
+    "vite": "^5.4.11",
+    "concurrently": "^9.1.2"
   }
 }

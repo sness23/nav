@@ -8,6 +8,9 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: #e0e0e0;
+    background: #0a0a15;
 }
 
 #renderCanvas {
@@ -15,4 +18,160 @@ html, body {
     height: 100%;
     display: block;
     touch-action: none;
+}
+
+/* Top Bar */
+#top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 15px 20px;
+    background: rgba(10, 10, 20, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+#city-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
+
+#city-stats span {
+    padding: 5px 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+/* Tooltip */
+#tooltip {
+    position: absolute;
+    background: rgba(20, 20, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 12px;
+    pointer-events: none;
+    z-index: 1000;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.tooltip-content {
+    min-width: 200px;
+}
+
+.tooltip-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #fff;
+}
+
+.tooltip-info div {
+    margin: 4px 0;
+    color: #ccc;
+}
+
+/* Inspector Panel */
+#inspector-panel {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 350px;
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    background: rgba(20, 20, 30, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    padding: 20px;
+    z-index: 200;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+#inspector-panel.hidden {
+    display: none;
+}
+
+.inspector-content h3 {
+    margin: 0 0 15px 0;
+    font-size: 18px;
+    color: #fff;
+    word-break: break-all;
+}
+
+.inspector-section {
+    margin-bottom: 20px;
+}
+
+.inspector-section h4 {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.inspector-section table {
+    width: 100%;
+    font-size: 13px;
+}
+
+.inspector-section table td {
+    padding: 6px 0;
+    vertical-align: top;
+}
+
+.inspector-section table td:first-child {
+    color: #888;
+    width: 80px;
+}
+
+.inspector-section table td.path {
+    word-break: break-all;
+    font-size: 11px;
+    font-family: monospace;
+}
+
+.inspector-section button {
+    margin-right: 8px;
+    margin-bottom: 8px;
+    padding: 8px 16px;
+    background: rgba(100, 150, 255, 0.2);
+    border: 1px solid rgba(100, 150, 255, 0.4);
+    border-radius: 4px;
+    color: #6496ff;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.inspector-section button:hover {
+    background: rgba(100, 150, 255, 0.3);
+    border-color: rgba(100, 150, 255, 0.6);
+}
+
+/* Scrollbar styling */
+#inspector-panel::-webkit-scrollbar {
+    width: 8px;
+}
+
+#inspector-panel::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+#inspector-panel::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+#inspector-panel::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
 }
